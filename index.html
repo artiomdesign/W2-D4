@@ -1,193 +1,442 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Serif+JP:wght@200;300;400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Assets/CSS/style.css">
-    <title>Medium Clone</title>
+    <title>Giappostories — Brand Identity</title>
 </head>
 <body>
-    <! – Header ->
-    <header>
-        <div id="cont-header" class="flex-1c-raw-spacearnd">
-            <img src="Assets/IMG/Logo-Medium.svg" alt="Logo medium">
-            <div class="flex-1b-raw-spacebtw">
-                <ion-icon name="search"></ion-icon>
-                <ion-icon name="bookmark"></ion-icon>
-                <ion-icon name="notifications-outline"></ion-icon>
-                <button class="button-a">Resume membership</button>
-                <div id="img-profile-header" class="flex-1-raw-center"><h5>T</h5></div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#" class="nav-logo">Giappo<span>stories</span></a>
+        <ul class="nav-links">
+            <li><a href="#missione">Missione</a></li>
+            <li><a href="#palette">Palette</a></li>
+            <li><a href="#instagram">Strategia</a></li>
+            <li><a href="#formati">Formati</a></li>
+            <li><a href="#target">Target</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg-kanji">語</div>
+        <p class="hero-kana">物語 · ものがたり · Monogatari</p>
+        <h1 class="hero-title">
+            Giappo<em>stories</em>
+        </h1>
+        <p class="hero-tagline">
+            Le storie di chi ha cambiato il Giappone senza che il mondo lo sapesse ancora.
+        </p>
+        <a href="#missione" class="hero-cta">Scopri il Brand →</a>
+        <div class="hero-scroll">Scroll</div>
+    </section>
+
+    <div class="divider--full"></div>
+
+    <!-- MISSIONE -->
+    <section id="missione">
+        <div class="missione-inner">
+            <div class="missione-left">
+                <span class="section-label">01 — Missione</span>
+                <div class="divider"></div>
+                <div class="missione-numero">物</div>
+            </div>
+            <div class="missione-right">
+                <h2>
+                    Il Giappone non è solo quello che conosci.<br>
+                    È anche <em>quello che non ti hanno ancora raccontato.</em>
+                </h2>
+                <p>
+                    Giappostories nasce dall'urgenza di dar voce a persone straordinarie che vivono,
+                    creano e resistono nell'ombra di un Paese spesso raccontato solo attraverso
+                    i suoi stereotipi. Artisti, artigiani, ricercatori, ribelli silenziosi —
+                    ciascuno con una storia che merita di attraversare l'oceano.
+                </p>
+                <p>
+                    Attraverso Instagram, trasformiamo ogni post in un varco:
+                    un modo per entrare nella vita di qualcuno che probabilmente non incontrerai mai,
+                    ma che dopo aver letto la sua storia sentirai vicino.
+                </p>
+                <div class="pillars">
+                    <div class="pillar">
+                        <div class="pillar-num">01</div>
+                        <h4>Scoperta</h4>
+                        <p>Portiamo alla luce storie inedite di persone giapponesi fuori dai circuiti mainstream.</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-num">02</div>
+                        <h4>Autenticità</h4>
+                        <p>Nessuna semplificazione culturale. Raccontiamo con rispetto e profondità.</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-num">03</div>
+                        <h4>Connessione</h4>
+                        <p>Creiamo ponti emotivi tra il pubblico italiano e la cultura giapponese.</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-num">04</div>
+                        <h4>Comunità</h4>
+                        <p>Costruiamo una community di persone curiose, appassionate e aperte al mondo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider--full"></div>
+
+    <!-- PALETTE COLORI -->
+    <section id="palette">
+        <div class="palette-inner">
+            <div class="palette-header">
+                <div>
+                    <span class="section-label">02 — Identità Visiva</span>
+                    <h2>Palette Colori</h2>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--bone-mid); max-width: 24rem; text-align: right; line-height: 1.7;">
+                    Una palette ispirata ai contrasti della cultura giapponese:
+                    il rosso vermiglio dei santuari, il nero della lacca urushi,
+                    il bianco sporco della carta washi.
+                </p>
+            </div>
+            <div class="palette-grid">
+                <div class="color-card">
+                    <div class="color-swatch color-swatch--bone"></div>
+                    <span class="color-name">Bone</span>
+                    <span class="color-hex">#e1decc</span>
+                    <p class="color-usage">Testo su sfondi scuri. Sfondi secondari. Ispirato alla carta washi giapponese — caldo, antico, prezioso.</p>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch color-swatch--taupe"></div>
+                    <span class="color-name">Purple Taupe</span>
+                    <span class="color-hex">#474145</span>
+                    <p class="color-usage">Sfondi medi, testo secondario. Il colore del ferro antico — stabile, autorevole, misterioso.</p>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch color-swatch--crimson"></div>
+                    <span class="color-name">Ku Crimson</span>
+                    <span class="color-hex">#e70f0e</span>
+                    <p class="color-usage">Accento primario. CTA, evidenziazioni, dettagli. Il rosso del torii — potente, immediato, sacro.</p>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch color-swatch--black"></div>
+                    <span class="color-name">Black</span>
+                    <span class="color-hex">#010101</span>
+                    <p class="color-usage">Sfondo primario. La profondità della lacca urushi — assorbe tutto, non compete con nulla.</p>
+                </div>
             </div>
         </div>
-    </header>
-    <! – Main ->
-    <main>
-        <div id="cont-main" class="flex-1d-raw-start-star">
-            <div id="main-sx" class="flex-2a-start-start">
-                <div id="topbar-main-sx">
-                    <button class="botton-c2">Following</button>
-                    <button class="botton-c2">Recommended for you</button>
+    </section>
+
+    <div class="divider--full"></div>
+
+    <!-- TIPOGRAFIA -->
+    <section id="tipografia">
+        <div class="tipo-inner">
+            <div class="tipo-header">
+                <span class="section-label">03 — Tipografia</span>
+                <h2>Sistema Tipografico</h2>
+            </div>
+            <div class="tipo-grid">
+                <div class="tipo-card">
+                    <div class="tipo-sample--display">
+                        Cormorant<br><em>Garamond</em>
+                    </div>
+                    <div class="tipo-meta">
+                        <strong>Font Display / Editorial</strong>
+                        Titoli, citazioni, elementi narrativi.<br>
+                        Weight: Light 300 · Regular 400<br>
+                        Usato in italic per enfasi emotiva.
+                    </div>
                 </div>
-                <! – Thumbs ->
-                <div id="thums" class="flex-2a-start-start">
-                    <! – Thumb ->
-                    <div id="thumb" class="flex-2a-start-start">
-                        <div class="who">
-                            <div class="cont-img-profile-saved">
-                                <img src="Assets/IMG/img-mini-profile/Netflix.jpg" alt="Netflix image profile">
-                            </div>
-                            <div class="cont-txt-who">
-                                <h4>Netflix</h4>
-                                <span>-</span>
-                                <h4>Horror films</h4>
-                            </div>
-                        </div>
+                <div class="tipo-card">
+                    <div class="tipo-sample--body">
+                        DM Sans — il font del corpo testo.
+                        Pulito, moderno, leggibile anche
+                        su mobile. Perfetto per caption
+                        Instagram e testi descrittivi.
+                    </div>
+                    <div class="tipo-meta">
+                        <strong>Font Body / UI</strong>
+                        Caption, body text, interfacce.<br>
+                        Weight: Light 300 · Regular 400 · Medium 500<br>
+                        Letter-spacing espanso per label e tag.
                     </div>
                 </div>
             </div>
-            <div id="main-dx" class="flex-2-center-center">
-                <! – Social Section –>
-                <div id="social-section" class="flex-2-center-center">
-                    <div class="flex-1-raw-center">
-                        <img src="Assets/IMG/medium-icon-svgrepo-com.svg" alt="Pittogramma medium">
-                        <span>+</span>
-                        <ion-icon name="logo-twitter"></ion-icon>
-                    </div>
-                    <h4>Discover Medium writers you already follow on twitter</h4>
-                    <button class="button-a"><ion-icon name="logo-twitter"></ion-icon>Connect to Twitter</button>
-                    <a href="#">Maybe later</a>
-                </div>
-                <! – Topics Section –>
-                <div id="topics-section" class="flex-2b-center-start">
-                    <h2>Recommended topics</h2>
-                    <div id="cont-buttons-topics" class="flex-c-start-start">
-                        <div class="cont-button-topic"><button class="button-b">Netflix</button></div>
-                        <div class="cont-button-topic"><button class="button-b">Prime video</button></div>
-                        <div class="cont-button-topic"><button class="button-b">Games</button></div>
-                        <div class="cont-button-topic"><button class="button-b">Book</button></div>
-                        <div class="cont-button-topic"><button class="button-b">Movies</button></div>
-                        <div class="cont-button-topic"><button class="button-b">NPodcast</button></div>
-                    </div>
-                </div>
-                <! – Follows Section –>
-                <div id="follows-section" class="flex-2b-center-start">
-                    <h2>Who to follow</h2>
-                    <div id="cont-follows" class="flex-2-center-center">
-                        <! – Follow Terrifier –>
-                        <div class="follow">
-                            <div class="follow-sx">
-                                <div class="cont-img-profile-maindx">
-                                    <img src="Assets/IMG/img-profile/Terry.jpg" alt="Terrifier image profile">
-                                </div>
-                                <div class="cont-txt">
-                                <h3>Terrifier</h3>
-                                <p>FBI</p>
-                                </div>
-                            </div>
-                            <button class="button-a">Follow</button>
-                        </div>
-                        <! – Follow Ghostface –>
-                        <div class="follow">
-                            <div class="follow-sx">
-                                <div class="cont-img-profile-maindx">
-                                    <img src="Assets/IMG/img-profile/Ghosty.jpg" alt="Ghostface image profile">
-                                </div>
-                                <div class="cont-txt">
-                                <h3>Ghostface</h3>
-                                <p>Autore del libro "Bellaaaaa"</p>
-                                </div>
-                            </div>
-                            <button class="button-a">Follow</button>
-                        </div>
-                        <! – Follow Jeffrey Dahmer –>
-                        <div class="follow">
-                            <div class="follow-sx">
-                                <div class="cont-img-profile-maindx">
-                                    <img src="Assets/IMG/img-profile/Jeffrey.jpg" alt="Jeffrey image profile">
-                                </div>
-                                <div class="cont-txt">
-                                <h3>Jeffrey Dahmer</h3>
-                                <p>Fotografo freelance</p>
-                                </div>
-                            </div>
-                            <button class="button-a">Follow</button>
-                        </div>
-                        <! – Follow Billy –>
-                        <div class="follow">
-                            <div class="follow-sx">
-                                <div class="cont-img-profile-maindx">
-                                    <img src="Assets/IMG/img-profile/Billy.jpg" alt="Billy image profile">
-                                </div>
-                                <div class="cont-txt">
-                                <h3>John Kramer</h3>
-                                <p>Professore di legge, Giudice</p>
-                                </div>
-                            </div>
-                            <button class="button-a">Follow</button>
-                        </div>
-                    </div>
-                </div>
-                <! – Saved Section –>
-                <div id="saved-section" class="flex-2b-center-start">
-                    <h2>Recently Saved</h2>
-                    <div id="cont-saved" class="flex-2-center-center">
-                        <! – Saved 1 –>
-                        <div class="saved">
-                            <div class="who">
-                                <div class="cont-img-profile-saved">
-                                    <img src="Assets/IMG/img-profile/Billy.jpg" alt="Billy image profile">
-                                </div>
-                                <div class="cont-txt-who">
-                                    <h4>John Kramer</h4>
-                                </div>
-                            </div>
-                            <div  class="what">
-                                <H3>Voglio fare un gioco con te !</H3>
-                                <div class="meta-what">
-                                    <p>Oct 2,2020</p>
-                                    <span>-</span>
-                                    <p>8 min read</p>
-                                    <ion-icon name="star"></ion-icon>
-                            </div>
-                        </div>
-                        <! – Saved 2 –>
-                        <div class="saved">
-                            <div class="who">
-                                <div class="cont-img-profile-saved">
-                                    <img src="Assets/IMG/img-profile/Jeffrey.jpg" alt="Jeffrey image profile">
-                                </div>
-                                <div class="cont-txt-who">
-                                    <h4>Jeffrey dahmer</h4>
-                                </div>
-                            </div>
-                            <div  class="what">
-                                <H3>Ciao !</H3>
-                                <div class="meta-what">
-                                    <p>Oct 10,2019</p>
-                                    <span>-</span>
-                                    <p>8 min read</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <! – Footer Section –>
-            <footer>
-                <div id="footer-section" class="flex-2b-center-start"> 
-                    <div id="cont-footer" class="flex-c-start-start">
-                        <a href="#">Help</a>
-                        <a href="#">Status</a>
-                        <a href="#">Writers</a>
-                        <a href="#">Bolg</a>
-                        <a href="#">Carrers</a>
-                        <a href="#">Privacy</a>
-                        <a href="#">Terms</a>
-                        <a href="#">About</a>
-                    </div>
-                </div>
-            </footer>
         </div>
-    </main>
+    </section>
+
+    <div class="divider--full"></div>
+
+    <!-- TONO DI VOCE -->
+    <section id="tono">
+        <div class="tono-inner">
+            <div class="tono-header">
+                <span class="section-label">04 — Tono di Voce</span>
+                <h2>Come parla il Brand</h2>
+            </div>
+            <div class="tono-grid">
+                <div class="tono-card" data-num="1">
+                    <h3>Narrativo</h3>
+                    <p>Ogni post è una storia, non un'informazione. Iniziamo sempre con un dettaglio concreto — un gesto, un luogo, un momento — che trascina il lettore dentro la vita di qualcuno.</p>
+                </div>
+                <div class="tono-card" data-num="2">
+                    <h3>Rispettoso</h3>
+                    <p>Non orientalizziamo. Non usiamo il Giappone come sfondo esotico. Le persone che raccontiamo sono soggetti, non oggetti. La loro complessità non viene mai ridotta.</p>
+                </div>
+                <div class="tono-card" data-num="3">
+                    <h3>Poetico</h3>
+                    <p>Il linguaggio è curato ma non accademico. Usiamo metafore, ritmo, pause. Vogliamo che leggere un post di Giappostories abbia la stessa sensazione di aprire un libro che non riesci a posare.</p>
+                </div>
+                <div class="tono-card" data-num="4">
+                    <h3>Accessibile</h3>
+                    <p>Parliamo a persone curiose, non a specialisti. Il contesto culturale viene sempre fornito con leggerezza — mai didascalico, mai presuntuoso. La storia deve parlare da sola.</p>
+                </div>
+            </div>
+
+            <div class="tono-example" style="margin-top: 3rem;">
+                <blockquote>
+                    "Yuki Tanaka ha 73 anni e ogni mattina alle cinque è già nel suo laboratorio di Kyoto.
+                    Non per abitudine — per scelta. Da cinquant'anni crea tessuti che nessun macchinario
+                    potrebbe replicare. Il mondo della moda internazionale ha bussato alla sua porta
+                    tre volte. Tre volte ha risposto di no."
+                </blockquote>
+                <cite>Esempio Caption — formato "Storia della Settimana"</cite>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider--full"></div>
+
+    <!-- STRATEGIA INSTAGRAM -->
+    <section id="instagram">
+        <div class="ig-inner">
+            <div class="ig-header">
+                <div>
+                    <span class="section-label" style="color: var(--ku-crimson);">05 — Strategia</span>
+                    <h2>Strategia Instagram</h2>
+                </div>
+                <p>
+                    Il canale principale è Instagram. La strategia si articola in
+                    5 pilastri di contenuto che garantiscono varietà, coerenza
+                    e crescita organica della community. Ogni pilastro ha
+                    frequenza, formato e obiettivo specifici.
+                </p>
+            </div>
+
+            <div class="ig-pillars">
+                <div class="ig-pillar">
+                    <div class="ig-pillar-icon">📖</div>
+                    <span class="ig-pillar-tag">Pilastro 01</span>
+                    <h4>Storia della Settimana</h4>
+                    <p>Post lungo in carosello. La storia principale, raccontata in 5–8 slide con immagini e testo narrativo.</p>
+                    <span class="ig-freq">1× a settimana · Lunedì</span>
+                </div>
+                <div class="ig-pillar">
+                    <div class="ig-pillar-icon">✦</div>
+                    <span class="ig-pillar-tag">Pilastro 02</span>
+                    <h4>Frammenti</h4>
+                    <p>Post singolo con citazione o micro-storia. Visivo minimalista, testo potente.</p>
+                    <span class="ig-freq">2× a settimana · Mer / Ven</span>
+                </div>
+                <div class="ig-pillar">
+                    <div class="ig-pillar-icon">👁</div>
+                    <span class="ig-pillar-tag">Pilastro 03</span>
+                    <h4>Volti</h4>
+                    <p>Ritratto fotografico del protagonista con bio in caption. Crea connessione visiva immediata.</p>
+                    <span class="ig-freq">1× a settimana · Mercoledì</span>
+                </div>
+                <div class="ig-pillar">
+                    <div class="ig-pillar-icon">⛩</div>
+                    <span class="ig-pillar-tag">Pilastro 04</span>
+                    <h4>Cultura</h4>
+                    <p>Contesto culturale giapponese che arricchisce le storie. Tradizioni, concetti, luoghi chiave.</p>
+                    <span class="ig-freq">1× a settimana · Giovedì</span>
+                </div>
+                <div class="ig-pillar">
+                    <div class="ig-pillar-icon">💬</div>
+                    <span class="ig-pillar-tag">Pilastro 05</span>
+                    <h4>Community</h4>
+                    <p>Domande, poll, box risposta. Coinvolge la community e genera segnali all'algoritmo.</p>
+                    <span class="ig-freq">1× a settimana · Sabato</span>
+                </div>
+            </div>
+
+            <div class="ig-kpis">
+                <div class="kpi-card">
+                    <div class="kpi-num">6<span>×</span></div>
+                    <div class="kpi-label">Post a settimana</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">80<span>%</span></div>
+                    <div class="kpi-label">Contenuto narrativo</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">3<span>s</span></div>
+                    <div class="kpi-label">Regola del primo frame</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">5<span>+</span></div>
+                    <div class="kpi-label">Slide per carosello</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider--full"></div>
+
+    <!-- FORMATI POST -->
+    <section id="formati">
+        <div class="formati-inner">
+            <div class="formati-header">
+                <span class="section-label">06 — Formati Contenuto</span>
+                <h2>Formato dei Post</h2>
+            </div>
+            <div class="posts-grid">
+
+                <div class="post-card">
+                    <div class="post-visual post-visual--storia">
+                        <div class="post-visual-overlay"></div>
+                        <div class="post-bg-num">物</div>
+                        <div class="post-visual-content">
+                            <div class="post-type">Storia della Settimana</div>
+                            <div class="post-title">Il tessitore<br>che disse no</div>
+                            <div class="post-meta">Kyoto, 1974 — oggi</div>
+                        </div>
+                    </div>
+                    <p class="post-desc">
+                        Carosello 5–8 slide. Prima slide: aggancio visivo + frase che non si può non leggere.
+                        Ultima slide: CTA con domanda aperta per i commenti.
+                        Rapporto immagine/testo: 60/40.
+                    </p>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-visual post-visual--frammento">
+                        <div class="post-visual-overlay"></div>
+                        <div class="post-bg-num">言</div>
+                        <div class="post-visual-content">
+                            <div class="post-type">Frammento</div>
+                            <div class="post-title">"Non faccio arte.<br>Faccio tempo."</div>
+                            <div class="post-meta">Kenji Morita, ceramista</div>
+                        </div>
+                    </div>
+                    <p class="post-desc">
+                        Post singolo o mini-carosello (2–3 slide). Sfondo monocromatico brand,
+                        testo centrato in Cormorant italic. Massima leggibilità.
+                        Condivisibile e salviabile.
+                    </p>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-visual post-visual--volto">
+                        <div class="post-visual-overlay"></div>
+                        <div class="post-bg-num">人</div>
+                        <div class="post-visual-content">
+                            <div class="post-type">Volti</div>
+                            <div class="post-title">Yuki Tanaka<br>73 anni, Kyoto</div>
+                            <div class="post-meta">Tessitrice · Nishijin</div>
+                        </div>
+                    </div>
+                    <p class="post-desc">
+                        Ritratto fotografico (bianco/nero o con palette brand).
+                        Caption breve e incisiva: chi è, cosa fa, perché conta.
+                        Invito a salvare il post per ricordare il nome.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="divider--full"></div>
+
+    <!-- TARGET -->
+    <section id="target">
+        <div class="target-inner">
+            <div class="target-left">
+                <span class="section-label">07 — Audience</span>
+                <div class="divider" style="background: var(--bone);"></div>
+                <h2>Chi stiamo<br>cercando</h2>
+                <p>
+                    Il pubblico di Giappostories non è definito dall'età, ma dalla
+                    curiosità. Sono persone che leggono le caption per intero,
+                    che salvano i post per tornare a rileggerli, che commentano
+                    perché hanno davvero qualcosa da dire.
+                </p>
+                <p>
+                    Amano la cultura giapponese ma non si accontentano delle
+                    versioni semplificate. Cercano profondità, autenticità, connessione reale.
+                </p>
+                <div class="target-tags">
+                    <span class="tag tag--active">Curiosi</span>
+                    <span class="tag">25–45 anni</span>
+                    <span class="tag">Italia</span>
+                    <span class="tag">Cultura JP</span>
+                    <span class="tag tag--active">Lettori</span>
+                    <span class="tag">Viaggiatori</span>
+                    <span class="tag">Creativi</span>
+                    <span class="tag tag--active">Appassionati</span>
+                </div>
+            </div>
+
+            <div class="target-right">
+                <div class="persona-card">
+                    <div class="persona-avatar">M</div>
+                    <h3>Marta, 31 anni</h3>
+                    <div class="persona-role">Grafica · Milano</div>
+                    <ul class="persona-traits">
+                        <li>Segue account di cultura e arte internazionale — ma è stanca dei contenuti superficiali.</li>
+                        <li>Ha visitato il Giappone una volta e vuole capire cosa c'era sotto la superficie di quello che ha visto.</li>
+                        <li>Salva i post che la fanno riflettere. Condivide quelli che la emozionano.</li>
+                        <li>Non tollera il clickbait. Premia chi la rispetta con contenuti curati.</li>
+                        <li>Diventa ambassador organica quando si identifica con il brand.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider--full"></div>
+
+    <!-- MANIFESTO -->
+    <section id="manifesto">
+        <div class="manifesto-inner">
+            <span class="section-label">Manifesto</span>
+            <h2>
+                "Ogni persona è una storia.<br>
+                Ogni storia è un ponte.<br>
+                Ogni ponte cambia il mondo<br>
+                di chi lo attraversa."
+            </h2>
+            <p>
+                Giappostories non è solo un account Instagram.
+                È una promessa: che nessuna storia straordinaria
+                resti nell'ombra per mancanza di qualcuno che la racconta.
+            </p>
+            <p>
+                Noi siamo quei qualcuno.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">Giappo<span>stories</span></div>
+        <div class="footer-claim">物語 — Le storie che meritano di essere raccontate</div>
+        <ul class="footer-links">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Contatti</a></li>
+            <li><a href="#">Brand Kit</a></li>
+        </ul>
+    </footer>
+
 </body>
 </html>
