@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiragana Dojo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>あ</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>ひらがな <span>Dojo</span></h1>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="studia">Studia</button>
+      <button class="tab-btn" data-tab="quiz">Quiz</button>
+      <button class="tab-btn" data-tab="tabella">Tabella</button>
+      <button class="tab-btn" data-tab="stats">Statistiche</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- STUDIA (flashcard) -->
+    <section id="tab-studia" class="tab-panel active">
+      <div id="studia-empty" class="empty-state hidden">
+        <p>Nessuna carta da ripassare adesso.</p>
+        <p class="muted">Torna più tardi, oppure attiva altri gruppi nelle impostazioni qui sotto.</p>
+      </div>
+
+      <div id="studia-session" class="hidden">
+        <div class="session-meta">
+          <span id="studia-progress"></span>
+          <button id="btn-speak" class="icon-btn" title="Ascolta pronuncia">🔊</button>
+        </div>
+
+        <div id="flashcard" class="flashcard">
+          <div class="flashcard-kana" id="flashcard-kana"></div>
+          <div class="flashcard-romaji hidden" id="flashcard-romaji"></div>
+        </div>
+
+        <div class="flashcard-actions">
+          <button id="btn-show" class="btn primary">Mostra risposta</button>
+          <div id="rate-buttons" class="rate-buttons hidden">
+            <button class="btn rate-again" data-rating="again">Di nuovo</button>
+            <button class="btn rate-hard" data-rating="hard">Difficile</button>
+            <button class="btn rate-good" data-rating="good">Bene</button>
+            <button class="btn rate-easy" data-rating="easy">Facile</button>
+          </div>
+        </div>
+      </div>
+
+      <details class="settings">
+        <summary>Impostazioni gruppi</summary>
+        <div id="tier-toggles" class="tier-toggles"></div>
+        <button id="btn-reset" class="btn danger small">Azzera progresso</button>
+      </details>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div id="quiz-empty" class="empty-state hidden">
+        <p>Nessuna carta disponibile per il quiz.</p>
+        <p class="muted">Attiva dei gruppi nella tab Studia.</p>
+      </div>
+      <div id="quiz-session" class="hidden">
+        <div class="session-meta">
+          <span id="quiz-progress"></span>
+        </div>
+        <div class="flashcard">
+          <div class="flashcard-kana" id="quiz-kana"></div>
+        </div>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <!-- TABELLA -->
+    <section id="tab-tabella" class="tab-panel">
+      <p class="muted">Colore = livello di padronanza (grigio → verde). Clicca una cella per sentirla.</p>
+      <div id="kana-table" class="kana-table"></div>
+    </section>
+
+    <!-- STATISTICHE -->
+    <section id="tab-stats" class="tab-panel">
+      <div id="stats-cards" class="stats-cards"></div>
+      <div id="stats-boxes" class="stats-boxes"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="srs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
