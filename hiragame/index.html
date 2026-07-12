@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiragame — impara l'hiragana</title>
+<style>
+
+  /* ============ TOKENS ============ */
+  :root{
+    --bone:        #e1decc;
+    --bone-dim:    rgba(225,222,204,.6);
+    --bone-faint:  rgba(225,222,204,.16);
+    --taupe:       #474145;
+    --taupe-line:  #5b555c;
+    --crimson:     #e70f0e;
+    --crimson-deep:#9c0b0a;
+    --crimson-glow:rgba(231,15,14,.45);
+    --black:       #010101;
+    --black-2:     #141216;
+    --black-3:     #1e1a1e;
+    --shadow:      rgba(0,0,0,.65);
+
+    --font-display: "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",Georgia,serif;
+    --font-kana:    "Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP",Meiryo,sans-serif;
+    --font-body:    -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",Roboto,sans-serif;
+    --font-mono:    ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    background:var(--black);
+    color:var(--bone);
+    font-family:var(--font-body);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* subtle wagasa (paper-umbrella) rib motif, echoing the reference palette */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    z-index:0; pointer-events:none;
+    background:
+      repeating-conic-gradient(from 8deg at 12% -10%,
+        rgba(225,222,204,.05) 0deg 2deg,
+        transparent 2deg 14deg),
+      repeating-conic-gradient(from -20deg at 108% 110%,
+        rgba(231,15,14,.05) 0deg 1.4deg,
+        transparent 1.4deg 12deg);
+  }
+  /* faint washi paper grain */
+  body::after{
+    content:"";
+    position:fixed; inset:0;
+    z-index:0; pointer-events:none;
+    opacity:.5;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  #app{ position:relative; z-index:1; }
+
+  .screen{ display:none; min-height:100vh; }
+  .screen.active{ display:block; }
+
+  a,button{ font-family:inherit; }
+  button{ cursor:pointer; }
+
+  :focus-visible{
+    outline:2px solid var(--crimson);
+    outline-offset:3px;
+  }
+
+  h1,h2,h3{ font-family:var(--font-display); font-weight:600; text-wrap:balance; margin:0; }
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap;
+  }
+
+  /* ============ HOME ============ */
+  .home-wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:clamp(2rem,6vw,4rem) clamp(1.25rem,5vw,2.5rem) 5rem;
+  }
+
+  .home-header{
+    text-align:center;
+    padding-bottom:2.25rem;
+    margin-bottom:2.25rem;
+    border-bottom:1px solid var(--bone-faint);
+  }
+
+  .logo{
+    font-size:clamp(2.6rem,9vw,4.6rem);
+    letter-spacing:.01em;
+    color:var(--bone);
+  }
+  .logo .kana-accent{
+    color:var(--crimson);
+    font-family:var(--font-kana);
+  }
+
+  .tagline{
+    font-size:.95rem;
+    color:var(--bone-dim);
+    margin-top:.6rem;
+    letter-spacing:.02em;
+  }
+
+  .overview{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:.9rem;
+    margin-top:1.6rem;
+    font-family:var(--font-mono);
+    font-variant-numeric:tabular-nums;
+  }
+  .overview-count{ font-size:1.4rem; color:var(--bone); }
+  .overview-label{ font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--bone-dim); }
+  .overview-bar{
+    width:min(280px,60vw);
+    height:4px;
+    background:var(--taupe);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .overview-bar > span{
+    display:block; height:100%;
+    background:var(--crimson);
+    width:0%;
+    transition:width .5s var(--ease);
+  }
+
+  .level-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:1rem;
+  }
+
+  .level-card{
+    position:relative;
+    background:var(--black-3);
+    border:1px solid var(--taupe-line);
+    border-radius:6px;
+    padding:1.1rem 1.15rem 1rem;
+    text-align:left;
+    color:var(--bone);
+    display:flex;
+    flex-direction:column;
+    gap:.6rem;
+    transition:transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+  }
+  .level-card:hover, .level-card:focus-visible{
+    transform:translateY(-3px);
+    border-color:var(--crimson);
+    box-shadow:0 10px 24px -12px var(--shadow);
+  }
+  .level-card:active{ transform:translateY(-1px); }
+
+  .level-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:.5rem;
+  }
+  .level-index{
+    font-family:var(--font-mono);
+    font-size:.7rem;
+    color:var(--bone-dim);
+    letter-spacing:.08em;
+  }
+  .level-mastered-badge{
+    font-family:var(--font-mono);
+    font-size:.68rem;
+    color:var(--crimson);
+    opacity:0;
+    transition:opacity .2s;
+  }
+  .level-card.is-mastered .level-mastered-badge{ opacity:1; }
+
+  .level-title{
+    font-size:1.05rem;
+    color:var(--bone);
+  }
+  .level-title .romaji{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    color:var(--bone-dim);
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    margin-top:.15rem;
+  }
+
+  .level-preview{
+    font-family:var(--font-kana);
+    font-size:1.35rem;
+    color:var(--bone-dim);
+    letter-spacing:.08em;
+  }
+
+  .level-progress{
+    height:3px;
+    background:var(--taupe);
+    border-radius:2px;
+    overflow:hidden;
+    margin-top:.15rem;
+  }
+  .level-progress > span{
+    display:block; height:100%; background:var(--crimson);
+    width:0%;
+    transition:width .4s var(--ease);
+  }
+  .level-progress-label{
+    font-family:var(--font-mono);
+    font-size:.65rem;
+    color:var(--bone-dim);
+  }
+
+  .home-footnote{
+    text-align:center;
+    margin-top:2.5rem;
+    font-size:.8rem;
+    color:var(--bone-dim);
+  }
+  .home-footnote button{
+    background:none;border:none;color:var(--crimson);
+    text-decoration:underline; text-underline-offset:2px;
+    font-size:inherit; padding:0;
+  }
+
+  /* ============ SESSION ============ */
+  .session-wrap{
+    max-width:640px;
+    margin:0 auto;
+    min-height:100vh;
+    padding:1.4rem 1.25rem 3rem;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .session-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    margin-bottom:1.4rem;
+  }
+  .btn-back{
+    background:none;
+    border:1px solid var(--taupe-line);
+    color:var(--bone-dim);
+    border-radius:5px;
+    padding:.45rem .8rem;
+    font-size:.8rem;
+    transition:border-color .15s,color .15s;
+  }
+  .btn-back:hover{ border-color:var(--crimson); color:var(--bone); }
+
+  .session-heading{ text-align:center; }
+  .session-heading h2{ font-size:1.15rem; color:var(--bone); }
+  .session-heading .romaji{
+    font-family:var(--font-mono); font-size:.68rem;
+    color:var(--bone-dim); text-transform:uppercase; letter-spacing:.1em;
+  }
+
+  .session-streak{
+    font-family:var(--font-mono);
+    font-size:.75rem;
+    color:var(--bone-dim);
+    min-width:64px;
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .dots{
+    display:flex; gap:.3rem; justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:1.6rem;
+  }
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--taupe-line);
+    transition:background .2s,transform .2s;
+  }
+  .dot.done{ background:var(--crimson); }
+  .dot.current{ background:var(--bone); transform:scale(1.3); }
+
+  .card-stage{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    perspective:1400px;
+    margin-bottom:1.6rem;
+  }
+
+  .flashcard{
+    position:relative;
+    width:min(320px,80vw);
+    height:min(320px,80vw);
+    max-height:360px;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    transition:transform .5s var(--ease);
+  }
+  .flashcard.flipped{ transform:rotateY(180deg); }
+
+  .flashcard-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:1.5rem;
+    text-align:center;
+    border:1px solid var(--taupe-line);
+    box-shadow:0 20px 40px -18px var(--shadow);
+  }
+
+  .flashcard-front{
+    background:var(--black-3);
+  }
+  .flashcard-front .kana{
+    font-family:var(--font-kana);
+    font-size:clamp(5.5rem,26vw,9rem);
+    line-height:1;
+    color:var(--bone);
+    font-weight:400;
+  }
+  .flashcard-front .flip-hint{
+    margin-top:1.1rem;
+    font-size:.72rem;
+    color:var(--bone-dim);
+    letter-spacing:.06em;
+  }
+
+  .flashcard-back{
+    background:var(--bone);
+    color:var(--black);
+    transform:rotateY(180deg);
+    gap:.55rem;
+  }
+  .flashcard-back .romaji{
+    font-family:var(--font-display);
+    font-size:clamp(2.2rem,9vw,3rem);
+    color:var(--crimson-deep);
+  }
+  .flashcard-back .hint{
+    font-size:.92rem;
+    color:var(--taupe);
+    max-width:22ch;
+  }
+  .flashcard-back .row-context{
+    font-family:var(--font-mono);
+    font-size:.68rem;
+    color:var(--taupe);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    opacity:.8;
+  }
+
+  .rate-row{
+    display:flex;
+    gap:.8rem;
+    justify-content:center;
+    min-height:56px;
+  }
+
+  .stamp-btn{
+    --stamp-color: var(--bone-dim);
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    background:transparent;
+    border:2px solid var(--stamp-color);
+    color:var(--stamp-color);
+    border-radius:999px;
+    padding:.65rem 1.3rem;
+    font-size:.85rem;
+    letter-spacing:.03em;
+    opacity:0;
+    transform:translateY(6px);
+    pointer-events:none;
+    transition:opacity .25s var(--ease), transform .25s var(--ease), background .15s, color .15s;
+  }
+  .rate-row.visible .stamp-btn{
+    opacity:1; transform:translateY(0); pointer-events:auto;
+  }
+  .stamp-btn.know{ --stamp-color: var(--crimson); }
+  .stamp-btn.know:hover{ background:var(--crimson); color:var(--black); }
+  .stamp-btn.review:hover{ background:var(--bone-dim); color:var(--black); }
+  .stamp-btn .mark{ font-size:1.05rem; }
+
+  .card-hint-below{
+    text-align:center;
+    font-size:.75rem;
+    color:var(--bone-dim);
+    margin-top:-1rem;
+    margin-bottom:1rem;
+    min-height:1em;
+  }
+
+  /* ============ SUMMARY ============ */
+  .summary-wrap{
+    max-width:520px;
+    margin:0 auto;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem 1.25rem;
+    gap:1.4rem;
+  }
+
+  .stamp-seal{
+    width:132px; height:132px;
+    border-radius:50%;
+    border:4px solid var(--crimson);
+    color:var(--crimson);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-kana);
+    font-size:1.05rem;
+    line-height:1.25;
+    text-align:center;
+    transform:rotate(-8deg) scale(.4);
+    opacity:0;
+    box-shadow:0 0 0 3px var(--crimson-glow) inset;
+    animation:stampIn .45s var(--ease) .1s forwards;
+  }
+  @keyframes stampIn{
+    to{ transform:rotate(-8deg) scale(1); opacity:1; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .stamp-seal{ animation:none; transform:rotate(-8deg) scale(1); opacity:1; }
+  }
+
+  .summary-wrap h2{ font-size:1.5rem; }
+
+  .summary-stats{
+    display:flex;
+    gap:2rem;
+    justify-content:center;
+    font-family:var(--font-mono);
+  }
+  .summary-stat b{
+    display:block; font-size:1.6rem; color:var(--bone);
+    font-variant-numeric:tabular-nums;
+  }
+  .summary-stat span{
+    font-size:.68rem; color:var(--bone-dim);
+    text-transform:uppercase; letter-spacing:.1em;
+  }
+
+  .summary-actions{
+    display:flex;
+    gap:.8rem;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .btn-primary,.btn-secondary{
+    border-radius:5px;
+    padding:.75rem 1.3rem;
+    font-size:.88rem;
+    border:1px solid transparent;
+    transition:transform .15s, opacity .15s;
+  }
+  .btn-primary{ background:var(--crimson); color:var(--black); font-weight:600; }
+  .btn-secondary{ background:transparent; border-color:var(--taupe-line); color:var(--bone); }
+  .btn-primary:hover,.btn-secondary:hover{ transform:translateY(-2px); }
+
+  @media (max-width:420px){
+    .summary-stats{ gap:1.2rem; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HOME / LEVEL SELECT ============ -->
+  <section id="screen-home" class="screen active">
+    <div class="home-wrap">
+      <header class="home-header">
+        <h1 class="logo">Hirag<span class="kana-accent">あ</span>me</h1>
+        <p class="tagline">ひらがな — impara l'hiragana un livello alla volta</p>
+        <div class="overview">
+          <span class="overview-label">Padroneggiati</span>
+          <div class="overview-bar"><span id="overview-fill"></span></div>
+          <span class="overview-count"><span id="overview-count">0</span>/<span id="overview-total">0</span></span>
+        </div>
+      </header>
+
+      <div id="level-grid" class="level-grid"></div>
+
+      <p class="home-footnote">
+        I progressi si salvano in questo browser.
+        <button id="reset-progress" type="button">Azzera progressi</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ SESSION / FLASHCARDS ============ -->
+  <section id="screen-session" class="screen">
+    <div class="session-wrap">
+      <div class="session-top">
+        <button class="btn-back" id="btn-exit-session" type="button">&larr; Livelli</button>
+        <div class="session-heading">
+          <h2 id="session-title">&nbsp;</h2>
+          <div class="romaji" id="session-subtitle">&nbsp;</div>
+        </div>
+        <div class="session-streak"><span id="session-count">0/0</span></div>
+      </div>
+
+      <div class="dots" id="session-dots"></div>
+
+      <div class="card-stage">
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Tocca o premi Spazio per girare la carta">
+          <div class="flashcard-face flashcard-front">
+            <div class="kana" id="card-kana">あ</div>
+            <div class="flip-hint">tocca la carta o premi Spazio</div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div class="romaji" id="card-romaji">a</div>
+            <div class="hint" id="card-hint">suggerimento</div>
+            <div class="row-context" id="card-context">riga vocali</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="card-hint-below" id="rate-hint">gira la carta per valutarti</p>
+      <div class="rate-row" id="rate-row">
+        <button class="stamp-btn review" id="btn-review" type="button"><span class="mark">&times;</span>Ripasso</button>
+        <button class="stamp-btn know" id="btn-know" type="button"><span class="mark">&#9679;</span>La so</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUMMARY ============ -->
+  <section id="screen-summary" class="screen">
+    <div class="summary-wrap">
+      <div class="stamp-seal">よく<br>できました</div>
+      <h2 id="summary-title">Livello completato</h2>
+      <div class="summary-stats">
+        <div class="summary-stat"><b id="stat-total">0</b><span>Carte</span></div>
+        <div class="summary-stat"><b id="stat-first">0%</b><span>Al primo colpo</span></div>
+        <div class="summary-stat"><b id="stat-review">0</b><span>Da ripassare</span></div>
+      </div>
+      <div class="summary-actions">
+        <button class="btn-secondary" id="btn-redo-hard" type="button">Ripeti i difficili</button>
+        <button class="btn-primary" id="btn-back-home" type="button">Torna ai livelli</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ DATA ============ */
+  // Each level: { id, title, romaji, cards:[{k: kana, r: romaji, h: hint, ctx: row label}] }
+  var LEVELS = [
+    { title:"Vocali", romaji:"a i u e o", cards:[
+      {k:"あ",r:"a",h:"come la 'a' di 'casa'",ctx:"vocali"},
+      {k:"い",r:"i",h:"come la 'i' di 'vino'",ctx:"vocali"},
+      {k:"う",r:"u",h:"come la 'u' di 'luna'",ctx:"vocali"},
+      {k:"え",r:"e",h:"come la 'e' di 'erba'",ctx:"vocali"},
+      {k:"お",r:"o",h:"come la 'o' di 'orso'",ctx:"vocali"}
+    ]},
+    { title:"Riga K", romaji:"ka ki ku ke ko", cards:[
+      {k:"か",r:"ka",h:"'ca' di 'cane'",ctx:"riga k"},
+      {k:"き",r:"ki",h:"'chi' di 'chiave'",ctx:"riga k"},
+      {k:"く",r:"ku",h:"'cu' di 'cuoco'",ctx:"riga k"},
+      {k:"け",r:"ke",h:"'che' di 'chef'",ctx:"riga k"},
+      {k:"こ",r:"ko",h:"'co' di 'coda'",ctx:"riga k"}
+    ]},
+    { title:"Riga S", romaji:"sa shi su se so", cards:[
+      {k:"さ",r:"sa",h:"'sa' di 'sale'",ctx:"riga s"},
+      {k:"し",r:"shi",h:"'sci' di 'sciarpa'",ctx:"riga s"},
+      {k:"す",r:"su",h:"'su' di 'suolo'",ctx:"riga s"},
+      {k:"せ",r:"se",h:"'se' di 'sedia'",ctx:"riga s"},
+      {k:"そ",r:"so",h:"'so' di 'sole'",ctx:"riga s"}
+    ]},
+    { title:"Riga T", romaji:"ta chi tsu te to", cards:[
+      {k:"た",r:"ta",h:"'ta' di 'tavolo'",ctx:"riga t"},
+      {k:"ち",r:"chi",h:"'ci' di 'ciao'",ctx:"riga t"},
+      {k:"つ",r:"tsu",h:"come le 'zz' di 'pizza'",ctx:"riga t"},
+      {k:"て",r:"te",h:"'te' di 'tela'",ctx:"riga t"},
+      {k:"と",r:"to",h:"'to' di 'torta'",ctx:"riga t"}
+    ]},
+    { title:"Riga N", romaji:"na ni nu ne no", cards:[
+      {k:"な",r:"na",h:"'na' di 'nave'",ctx:"riga n"},
+      {k:"に",r:"ni",h:"'ni' di 'nido'",ctx:"riga n"},
+      {k:"ぬ",r:"nu",h:"'nu' di 'nuvola'",ctx:"riga n"},
+      {k:"ね",r:"ne",h:"'ne' di 'nero'",ctx:"riga n"},
+      {k:"の",r:"no",h:"'no' di 'noce'",ctx:"riga n"}
+    ]},
+    { title:"Riga H", romaji:"ha hi fu he ho", cards:[
+      {k:"は",r:"ha",h:"'ha' aspirata, come in 'hotel'",ctx:"riga h"},
+      {k:"ひ",r:"hi",h:"'hi' di 'hippie'",ctx:"riga h"},
+      {k:"ふ",r:"fu",h:"soffiata, tra 'fu' e 'hu'",ctx:"riga h"},
+      {k:"へ",r:"he",h:"'he' come in 'herbal'",ctx:"riga h"},
+      {k:"ほ",r:"ho",h:"'ho' di 'hobby'",ctx:"riga h"}
+    ]},
+    { title:"Riga M", romaji:"ma mi mu me mo", cards:[
+      {k:"ま",r:"ma",h:"'ma' di 'mare'",ctx:"riga m"},
+      {k:"み",r:"mi",h:"'mi' di 'miele'",ctx:"riga m"},
+      {k:"む",r:"mu",h:"'mu' di 'muro'",ctx:"riga m"},
+      {k:"め",r:"me",h:"'me' di 'mela'",ctx:"riga m"},
+      {k:"も",r:"mo",h:"'mo' di 'moto'",ctx:"riga m"}
+    ]},
+    { title:"Riga Y", romaji:"ya yu yo", cards:[
+      {k:"や",r:"ya",h:"'ia' di 'iato'",ctx:"riga y"},
+      {k:"ゆ",r:"yu",h:"'iu' di 'aiuola'",ctx:"riga y"},
+      {k:"よ",r:"yo",h:"'io' di 'ioga'",ctx:"riga y"}
+    ]},
+    { title:"Riga R", romaji:"ra ri ru re ro", cards:[
+      {k:"ら",r:"ra",h:"tra 'ra' e 'la', morbida",ctx:"riga r"},
+      {k:"り",r:"ri",h:"'ri' di 'rima'",ctx:"riga r"},
+      {k:"る",r:"ru",h:"'ru' di 'ruota'",ctx:"riga r"},
+      {k:"れ",r:"re",h:"'re' di 'rete'",ctx:"riga r"},
+      {k:"ろ",r:"ro",h:"'ro' di 'rosa'",ctx:"riga r"}
+    ]},
+    { title:"Riga W e N", romaji:"wa wo n", cards:[
+      {k:"わ",r:"wa",h:"'ua' di 'guado'",ctx:"riga w"},
+      {k:"を",r:"wo",h:"si legge 'o', particella oggetto",ctx:"riga w"},
+      {k:"ん",r:"n",h:"'n' finale, come in 'pan'",ctx:"riga w"}
+    ]},
+    { title:"Dakuten", romaji:"ga za da ba", cards:[
+      {k:"が",r:"ga",h:"versione sonora di か (k→g)",ctx:"dakuten"},
+      {k:"ぎ",r:"gi",h:"versione sonora di き (k→g)",ctx:"dakuten"},
+      {k:"ぐ",r:"gu",h:"versione sonora di く (k→g)",ctx:"dakuten"},
+      {k:"げ",r:"ge",h:"versione sonora di け (k→g)",ctx:"dakuten"},
+      {k:"ご",r:"go",h:"versione sonora di こ (k→g)",ctx:"dakuten"},
+      {k:"ざ",r:"za",h:"versione sonora di さ (s→z)",ctx:"dakuten"},
+      {k:"じ",r:"ji",h:"versione sonora di し (sh→j)",ctx:"dakuten"},
+      {k:"ず",r:"zu",h:"versione sonora di す (s→z)",ctx:"dakuten"},
+      {k:"ぜ",r:"ze",h:"versione sonora di せ (s→z)",ctx:"dakuten"},
+      {k:"ぞ",r:"zo",h:"versione sonora di そ (s→z)",ctx:"dakuten"},
+      {k:"だ",r:"da",h:"versione sonora di た (t→d)",ctx:"dakuten"},
+      {k:"ぢ",r:"ji",h:"si legge come じ, versione sonora di ち",ctx:"dakuten"},
+      {k:"づ",r:"zu",h:"si legge come ず, versione sonora di つ",ctx:"dakuten"},
+      {k:"で",r:"de",h:"versione sonora di て (t→d)",ctx:"dakuten"},
+      {k:"ど",r:"do",h:"versione sonora di と (t→d)",ctx:"dakuten"},
+      {k:"ば",r:"ba",h:"versione sonora di は (h→b)",ctx:"dakuten"},
+      {k:"び",r:"bi",h:"versione sonora di ひ (h→b)",ctx:"dakuten"},
+      {k:"ぶ",r:"bu",h:"versione sonora di ふ (h→b)",ctx:"dakuten"},
+      {k:"べ",r:"be",h:"versione sonora di へ (h→b)",ctx:"dakuten"},
+      {k:"ぼ",r:"bo",h:"versione sonora di ほ (h→b)",ctx:"dakuten"}
+    ]},
+    { title:"Handakuten", romaji:"pa pi pu pe po", cards:[
+      {k:"ぱ",r:"pa",h:"versione 'p' di は (h→p)",ctx:"handakuten"},
+      {k:"ぴ",r:"pi",h:"versione 'p' di ひ (h→p)",ctx:"handakuten"},
+      {k:"ぷ",r:"pu",h:"versione 'p' di ふ (h→p)",ctx:"handakuten"},
+      {k:"ぺ",r:"pe",h:"versione 'p' di へ (h→p)",ctx:"handakuten"},
+      {k:"ぽ",r:"po",h:"versione 'p' di ほ (h→p)",ctx:"handakuten"}
+    ]},
+    { title:"Yōon", romaji:"kya sha cha nya…", cards:[
+      {k:"きゃ",r:"kya",h:"fusione di き + や piccola",ctx:"yōon"},
+      {k:"きゅ",r:"kyu",h:"fusione di き + ゆ piccola",ctx:"yōon"},
+      {k:"きょ",r:"kyo",h:"fusione di き + よ piccola",ctx:"yōon"},
+      {k:"しゃ",r:"sha",h:"fusione di し + や piccola",ctx:"yōon"},
+      {k:"しゅ",r:"shu",h:"fusione di し + ゆ piccola",ctx:"yōon"},
+      {k:"しょ",r:"sho",h:"fusione di し + よ piccola",ctx:"yōon"},
+      {k:"ちゃ",r:"cha",h:"fusione di ち + や piccola",ctx:"yōon"},
+      {k:"ちゅ",r:"chu",h:"fusione di ち + ゆ piccola",ctx:"yōon"},
+      {k:"ちょ",r:"cho",h:"fusione di ち + よ piccola",ctx:"yōon"},
+      {k:"にゃ",r:"nya",h:"fusione di に + や piccola",ctx:"yōon"},
+      {k:"にゅ",r:"nyu",h:"fusione di に + ゆ piccola",ctx:"yōon"},
+      {k:"にょ",r:"nyo",h:"fusione di に + よ piccola",ctx:"yōon"},
+      {k:"ひゃ",r:"hya",h:"fusione di ひ + や piccola",ctx:"yōon"},
+      {k:"ひゅ",r:"hyu",h:"fusione di ひ + ゆ piccola",ctx:"yōon"},
+      {k:"ひょ",r:"hyo",h:"fusione di ひ + よ piccola",ctx:"yōon"},
+      {k:"みゃ",r:"mya",h:"fusione di み + や piccola",ctx:"yōon"},
+      {k:"みゅ",r:"myu",h:"fusione di み + ゆ piccola",ctx:"yōon"},
+      {k:"みょ",r:"myo",h:"fusione di み + よ piccola",ctx:"yōon"},
+      {k:"りゃ",r:"rya",h:"fusione di り + や piccola",ctx:"yōon"},
+      {k:"りゅ",r:"ryu",h:"fusione di り + ゆ piccola",ctx:"yōon"},
+      {k:"りょ",r:"ryo",h:"fusione di り + よ piccola",ctx:"yōon"}
+    ]},
+    { title:"Yōon sonoro", romaji:"gya ja bya pya…", cards:[
+      {k:"ぎゃ",r:"gya",h:"fusione di ぎ + や piccola",ctx:"yōon sonoro"},
+      {k:"ぎゅ",r:"gyu",h:"fusione di ぎ + ゆ piccola",ctx:"yōon sonoro"},
+      {k:"ぎょ",r:"gyo",h:"fusione di ぎ + よ piccola",ctx:"yōon sonoro"},
+      {k:"じゃ",r:"ja",h:"fusione di じ + や piccola",ctx:"yōon sonoro"},
+      {k:"じゅ",r:"ju",h:"fusione di じ + ゆ piccola",ctx:"yōon sonoro"},
+      {k:"じょ",r:"jo",h:"fusione di じ + よ piccola",ctx:"yōon sonoro"},
+      {k:"びゃ",r:"bya",h:"fusione di び + や piccola",ctx:"yōon sonoro"},
+      {k:"びゅ",r:"byu",h:"fusione di び + ゆ piccola",ctx:"yōon sonoro"},
+      {k:"びょ",r:"byo",h:"fusione di び + よ piccola",ctx:"yōon sonoro"},
+      {k:"ぴゃ",r:"pya",h:"fusione di ぴ + や piccola",ctx:"yōon sonoro"},
+      {k:"ぴゅ",r:"pyu",h:"fusione di ぴ + ゆ piccola",ctx:"yōon sonoro"},
+      {k:"ぴょ",r:"pyo",h:"fusione di ぴ + よ piccola",ctx:"yōon sonoro"}
+    ]}
+  ];
+  LEVELS.forEach(function(lvl,i){ lvl.id = "lvl" + i; });
+
+  var MASTERY_TARGET = 2; // consecutive "know" ratings to count a kana as mastered
+
+  /* ============ PROGRESS (localStorage) ============ */
+  var STORE_KEY = "hiragame_progress_v1";
+  var progress = loadProgress();
+
+  function loadProgress(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function saveProgress(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(progress)); }catch(e){}
+  }
+  function getStreak(kana){
+    return (progress[kana] && progress[kana].streak) || 0;
+  }
+  function setStreak(kana, streak){
+    progress[kana] = { streak: streak };
+    saveProgress();
+  }
+  function isMastered(kana){ return getStreak(kana) >= MASTERY_TARGET; }
+
+  /* ============ SCREEN MANAGEMENT ============ */
+  var screens = {
+    home: document.getElementById("screen-home"),
+    session: document.getElementById("screen-session"),
+    summary: document.getElementById("screen-summary")
+  };
+  function showScreen(name){
+    Object.keys(screens).forEach(function(k){
+      screens[k].classList.toggle("active", k === name);
+    });
+    window.scrollTo(0,0);
+  }
+
+  /* ============ HOME RENDERING ============ */
+  var levelGrid = document.getElementById("level-grid");
+  var overviewFill = document.getElementById("overview-fill");
+  var overviewCount = document.getElementById("overview-count");
+  var overviewTotal = document.getElementById("overview-total");
+
+  function renderHome(){
+    levelGrid.innerHTML = "";
+    var totalKana = 0, totalMastered = 0;
+
+    LEVELS.forEach(function(lvl, idx){
+      var masteredCount = lvl.cards.filter(function(c){ return isMastered(c.k); }).length;
+      totalKana += lvl.cards.length;
+      totalMastered += masteredCount;
+      var pct = Math.round((masteredCount / lvl.cards.length) * 100);
+
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "level-card" + (masteredCount === lvl.cards.length ? " is-mastered" : "");
+      card.setAttribute("data-level", lvl.id);
+      card.innerHTML =
+        '<div class="level-card-top">' +
+          '<span class="level-index">Livello ' + (idx+1) + '</span>' +
+          '<span class="level-mastered-badge">&#9679; completo</span>' +
+        '</div>' +
+        '<div class="level-title">' + lvl.title +
+          '<span class="romaji">' + lvl.romaji + '</span>' +
+        '</div>' +
+        '<div class="level-preview">' + lvl.cards.map(function(c){return c.k;}).join(' ') + '</div>' +
+        '<div class="level-progress"><span style="width:' + pct + '%"></span></div>' +
+        '<div class="level-progress-label">' + masteredCount + '/' + lvl.cards.length + ' padroneggiate</div>';
+      card.addEventListener("click", function(){ startSession(lvl); });
+      levelGrid.appendChild(card);
+    });
+
+    overviewTotal.textContent = totalKana;
+    overviewCount.textContent = totalMastered;
+    overviewFill.style.width = (totalKana ? Math.round(totalMastered/totalKana*100) : 0) + "%";
+  }
+
+  document.getElementById("reset-progress").addEventListener("click", function(){
+    if(window.confirm("Azzerare tutti i progressi salvati?")){
+      progress = {};
+      saveProgress();
+      renderHome();
+    }
+  });
+
+  /* ============ SESSION LOGIC ============ */
+  var flashcardEl = document.getElementById("flashcard");
+  var cardKanaEl = document.getElementById("card-kana");
+  var cardRomajiEl = document.getElementById("card-romaji");
+  var cardHintEl = document.getElementById("card-hint");
+  var cardContextEl = document.getElementById("card-context");
+  var sessionTitleEl = document.getElementById("session-title");
+  var sessionSubtitleEl = document.getElementById("session-subtitle");
+  var sessionCountEl = document.getElementById("session-count");
+  var sessionDotsEl = document.getElementById("session-dots");
+  var rateRowEl = document.getElementById("rate-row");
+  var rateHintEl = document.getElementById("rate-hint");
+
+  var session = null; // { level, queue:[cards...], totalCards, seenFirstTry:Set, reviewed:Set, current, flipped, order:[] }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp=a[i]; a[i]=a[j]; a[j]=tmp;
+    }
+    return a;
+  }
+
+  function startSession(level, onlyCards){
+    var deck = onlyCards || level.cards;
+    session = {
+      level: level,
+      queue: shuffle(deck),
+      totalCards: deck.length,
+      firstTryCorrectKana: {},   // kana -> true if rated "know" before any "review" this session
+      seenOnce: {},              // kana -> true once shown at least once
+      reviewedKana: {},          // kana -> true if ever rated "review" this session
+      completedOrder: [],
+      flipped: false
+    };
+    sessionTitleEl.textContent = level.title;
+    sessionSubtitleEl.textContent = level.romaji;
+    buildDots();
+    showScreen("session");
+    nextCard();
+  }
+
+  function buildDots(){
+    sessionDotsEl.innerHTML = "";
+    for(var i=0;i<session.totalCards;i++){
+      var d = document.createElement("span");
+      d.className = "dot";
+      sessionDotsEl.appendChild(d);
+    }
+  }
+  function updateDots(){
+    var dots = sessionDotsEl.children;
+    var doneCount = session.completedOrder.length;
+    for(var i=0;i<dots.length;i++){
+      dots[i].className = "dot" + (i < doneCount ? " done" : (i === doneCount ? " current" : ""));
+    }
+  }
+
+  function nextCard(){
+    flashcardEl.classList.remove("flipped");
+    session.flipped = false;
+    rateRowEl.classList.remove("visible");
+    rateHintEl.textContent = "gira la carta per valutarti";
+
+    if(session.queue.length === 0){
+      finishSession();
+      return;
+    }
+    var card = session.queue[0];
+    session.current = card;
+    if(!session.seenOnce[card.k]) session.seenOnce[card.k] = true;
+
+    cardKanaEl.textContent = card.k;
+    cardRomajiEl.textContent = card.r;
+    cardHintEl.textContent = card.h;
+    cardContextEl.textContent = card.ctx;
+
+    sessionCountEl.textContent = Math.min(session.completedOrder.length+1, session.totalCards) + "/" + session.totalCards;
+    updateDots();
+  }
+
+  function flipCard(){
+    if(session.flipped) return;
+    session.flipped = true;
+    flashcardEl.classList.add("flipped");
+    rateRowEl.classList.add("visible");
+    rateHintEl.textContent = "";
+  }
+
+  function rateCard(known){
+    if(!session.flipped) return;
+    var card = session.current;
+    session.queue.shift();
+
+    if(known){
+      var streak = getStreak(card.k) + 1;
+      setStreak(card.k, streak);
+      if(!session.reviewedKana[card.k]) session.firstTryCorrectKana[card.k] = true;
+      if(session.completedOrder.indexOf(card.k) === -1) session.completedOrder.push(card.k);
+    } else {
+      setStreak(card.k, 0);
+      session.reviewedKana[card.k] = true;
+      delete session.firstTryCorrectKana[card.k];
+      // resurface a few cards later in this same session
+      var insertAt = Math.min(session.queue.length, 3);
+      session.queue.splice(insertAt, 0, card);
+    }
+    nextCard();
+  }
+
+  flashcardEl.addEventListener("click", flipCard);
+  flashcardEl.addEventListener("keydown", function(e){
+    if(e.code === "Space" || e.code === "Enter"){ e.preventDefault(); flipCard(); }
+  });
+  document.addEventListener("keydown", function(e){
+    if(!screens.session.classList.contains("active")) return;
+    if(document.activeElement === flashcardEl) return;
+    if(e.code === "Space"){ e.preventDefault(); flipCard(); }
+    if(session && session.flipped){
+      if(e.key === "1" || e.key.toLowerCase() === "r"){ rateCard(false); }
+      if(e.key === "2" || e.key.toLowerCase() === "k"){ rateCard(true); }
+    }
+  });
+  document.getElementById("btn-know").addEventListener("click", function(){ rateCard(true); });
+  document.getElementById("btn-review").addEventListener("click", function(){ rateCard(false); });
+  document.getElementById("btn-exit-session").addEventListener("click", function(){
+    renderHome();
+    showScreen("home");
+  });
+
+  /* ============ SUMMARY ============ */
+  var lastHardCards = [];
+
+  function finishSession(){
+    var total = session.totalCards;
+    var firstTryCount = Object.keys(session.firstTryCorrectKana).length;
+    var reviewCount = Object.keys(session.reviewedKana).length;
+
+    document.getElementById("summary-title").textContent = session.level.title + " completato";
+    document.getElementById("stat-total").textContent = total;
+    document.getElementById("stat-first").textContent = Math.round(firstTryCount/total*100) + "%";
+    document.getElementById("stat-review").textContent = reviewCount;
+
+    lastHardCards = session.level.cards.filter(function(c){ return session.reviewedKana[c.k]; });
+    var redoBtn = document.getElementById("btn-redo-hard");
+    redoBtn.style.display = lastHardCards.length ? "" : "none";
+
+    renderHome();
+    showScreen("summary");
+  }
+
+  document.getElementById("btn-redo-hard").addEventListener("click", function(){
+    if(lastHardCards.length) startSession(session.level, lastHardCards);
+  });
+  document.getElementById("btn-back-home").addEventListener("click", function(){
+    showScreen("home");
+  });
+
+  /* ============ INIT ============ */
+  renderHome();
+})();
+</script>
+</body>
+</html>
